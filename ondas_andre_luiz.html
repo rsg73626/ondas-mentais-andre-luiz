@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espectro das Ondas Mentais — André Luiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05060f;
+    --surface: #0c0e1e;
+    --border: rgba(255,255,255,0.06);
+    --text-dim: rgba(255,255,255,0.45);
+    --text-main: rgba(255,255,255,0.88);
+
+    /* Wave colors per level */
+    --c1: #c8a8ff; /* angelic - violet */
+    --c2: #82cfff; /* short - celestial blue */
+    --c3: #7fffd4; /* medium - aquamarine */
+    --c4: #ffd580; /* long - golden */
+    --c5: #e07b4a; /* animal - amber broken */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-main);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Starfield */
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 72px 24px 48px;
+  }
+
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 4vw, 40px);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    color: #fff;
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(15px, 2vw, 20px);
+    color: var(--text-dim);
+    margin-top: 14px;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .divider {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.2), transparent);
+    margin: 32px auto;
+  }
+
+  /* Spectrum legend */
+  .spectrum-bar {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto 56px;
+    padding: 0 32px;
+  }
+
+  .spectrum-gradient {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5));
+    margin-bottom: 10px;
+  }
+
+  .spectrum-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'Raleway', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  /* Cards */
+  .waves-container {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .wave-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .wave-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 48px rgba(0,0,0,0.5);
+  }
+
+  .wave-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    opacity: 0.9;
+  }
+
+  .card-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  @media (max-width: 640px) {
+    .card-inner { grid-template-columns: 1fr; }
+  }
+
+  .card-info {
+    padding: 32px 36px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  @media (max-width: 640px) {
+    .card-info { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+
+  .card-number {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    opacity: 0.7;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 2vw, 18px);
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .card-entity {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .card-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-dim);
+  }
+
+  .card-wave {
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.25);
+    min-height: 160px;
+  }
+
+  canvas.wave-canvas {
+    width: 100%;
+    height: 120px;
+    display: block;
+  }
+
+  /* Quote */
+  .quote-block {
+    position: relative;
+    z-index: 1;
+    max-width: 740px;
+    margin: 0 auto 80px;
+    padding: 40px 48px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-left: 2px solid rgba(200, 168, 255, 0.3);
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.9;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .quote-source {
+    margin-top: 20px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 24px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* Glow orbs in background */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: rgba(100, 60, 200, 0.08);
+    top: -200px; left: -200px;
+  }
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: rgba(255, 180, 80, 0.05);
+    bottom: 100px; right: -100px;
+  }
+</style>
+</head>
+<body>
+
+<canvas class="stars" id="starsCanvas"></canvas>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<header>
+  <p class="eyebrow">Mecanismos da Mediunidade · Capítulo IV · André Luiz</p>
+  <h1>Espectro das Ondas Mentais</h1>
+  <p class="subtitle">Do pensamento fragmentário dos animais aos raios inacessíveis das legiões angélicas — uma visualização do fluxo energético espiritual</p>
+  <div class="divider"></div>
+</header>
+
+<div class="spectrum-bar">
+  <div class="spectrum-gradient"></div>
+  <div class="spectrum-labels">
+    <span>← Frequência mais alta</span>
+    <span>Frequência mais baixa →</span>
+  </div>
+</div>
+
+<div class="waves-container" id="wavesContainer"></div>
+
+<div style="position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 24px;">
+  <div class="quote-block">
+    <p class="quote-text">"estudamos o pensamento ou fluxo energético do campo espiritual de cada um deles, a se graduarem nos mais diversos tipos de onda, desde os raios super-ultra-curtos, em que se exprimem as legiões angélicas... passando pelas oscilações curtas, médias e longas em que se exterioriza a mente humana, até às ondas fragmentárias dos animais, cuja vida psíquica, ainda em germe, somente arroja de si determinados pensamentos ou raios descontínuos"</p>
+    <p class="quote-source">— André Luiz · Mecanismos da Mediunidade, cap. IV</p>
+  </div>
+</div>
+
+<footer>Curso de Educação Mediúnica · 2º Ano</footer>
+
+<script>
+// ──────────────────────────────────────────
+// Stars
+// ──────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('starsCanvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 0.9 + 0.1,
+      a: Math.random(),
+      speed: Math.random() * 0.004 + 0.001
+    });
+  }
+
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const t = Date.now() / 1000;
+    stars.forEach(s => {
+      const alpha = s.a * (0.4 + 0.6 * Math.abs(Math.sin(t * s.speed * 3 + s.x * 100)));
+      ctx.beginPath();
+      ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+  drawStars();
+})();
+
+// ──────────────────────────────────────────
+// Wave data
+// ──────────────────────────────────────────
+const waves = [
+  {
+    number: '01',
+    title: 'Raios Super-Ultra-Curtos',
+    entity: 'Legiões Angélicas',
+    desc: 'Ondas de altíssima frequência e curtíssimo comprimento, inacessíveis à observação humana. Expressam o pensamento das legiões angélicas — seres de elevadíssima espiritualidade.',
+    color: '#c8a8ff',
+    freq: 14,      // cycles visible
+    amp: 14,       // amplitude in px
+    continuous: true,
+    discontinuous: false
+  },
+  {
+    number: '02',
+    title: 'Oscilações Curtas',
+    entity: 'Mente Humana — pensamentos elevados',
+    desc: 'Ondas curtas onde se exterioriza a mente humana em sua expressão mais refinada. Associadas a pensamentos nobres, altruístas e espiritualizados.',
+    color: '#82cfff',
+    freq: 9,
+    amp: 22,
+    continuous: true,
+    discontinuous: false
+  },
+  {
+    number: '03',
+    title: 'Oscilações Médias',
+    entity: 'Mente Humana — pensamentos comuns',
+    desc: 'Ondas de frequência e amplitude medianas, correspondentes ao espectro mais amplo do pensamento humano cotidiano — o fluxo ordinário da mente.',
+    color: '#7fffd4',
+    freq: 6,
+    amp: 30,
+    continuous: true,
+    discontinuous: false
+  },
+  {
+    number: '04',
+    title: 'Oscilações Longas',
+    entity: 'Mente Humana — pensamentos densos',
+    desc: 'Ondas mais longas e densas, associadas a estados mentais de baixa vibração — pensamentos pesados, materiais ou passionais da mente humana.',
+    color: '#ffd580',
+    freq: 3.5,
+    amp: 40,
+    continuous: true,
+    discontinuous: false
+  },
+  {
+    number: '05',
+    title: 'Ondas Fragmentárias',
+    entity: 'Animais — raios descontínuos',
+    desc: 'Vida psíquica ainda em germe. As ondas dos animais não formam fluxo contínuo — são pulsos isolados, fragmentados, raios descontínuos de instinto e sensação elementar.',
+    color: '#e07b4a',
+    freq: 2.2,
+    amp: 38,
+    continuous: false,
+    discontinuous: true
+  }
+];
+
+// ──────────────────────────────────────────
+// Build cards
+// ──────────────────────────────────────────
+const container = document.getElementById('wavesContainer');
+
+waves.forEach((w, i) => {
+  const card = document.createElement('div');
+  card.className = 'wave-card';
+  card.style.setProperty('--accent', w.color);
+
+  card.innerHTML = `
+    <div class="card-inner">
+      <div class="card-info">
+        <div class="card-number">Nível ${w.number}</div>
+        <div class="card-title">${w.title}</div>
+        <div class="card-entity">${w.entity}</div>
+        <div class="card-desc">${w.desc}</div>
+      </div>
+      <div class="card-wave">
+        <canvas class="wave-canvas" id="wc${i}" width="320" height="120"></canvas>
+      </div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+// ──────────────────────────────────────────
+// Animate waves
+// ──────────────────────────────────────────
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return {r,g,b};
+}
+
+waves.forEach((w, i) => {
+  const canvas = document.getElementById('wc' + i);
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+  const cx = W / 2;
+  const cy = H / 2;
+  const rgb = hexToRgb(w.color);
+
+  let phase = 0;
+  const speed = 0.03 + (waves.length - i) * 0.005;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Glow trail
+    const grad = ctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, 'transparent');
+    grad.addColorStop(0.5, `rgba(${rgb.r},${rgb.g},${rgb.b},0.08)`);
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    if (w.discontinuous) {
+      // Fragmented / discontinuous pulses
+      const segments = 7;
+      const segW = W / segments;
+
+      for (let s = 0; s < segments; s++) {
+        // random on/off - use sin to pseudo-randomly toggle
+        const on = Math.sin(s * 3.7 + phase * 0.5) > 0.2;
+        if (!on) continue;
+
+        const x0 = s * segW + 4;
+        const x1 = x0 + segW - 8;
+        const pts = Math.floor((x1 - x0) / 2);
+
+        ctx.beginPath();
+        for (let p = 0; p <= pts; p++) {
+          const x = x0 + (p / pts) * (x1 - x0);
+          const t = (x / W) * Math.PI * 2 * w.freq;
+          const y = cy + Math.sin(t + phase) * w.amp;
+          if (p === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        const segGrad = ctx.createLinearGradient(x0, 0, x1, 0);
+        segGrad.addColorStop(0, `rgba(${rgb.r},${rgb.g},${rgb.b},0)`);
+        segGrad.addColorStop(0.5, `rgba(${rgb.r},${rgb.g},${rgb.b},0.9)`);
+        segGrad.addColorStop(1, `rgba(${rgb.r},${rgb.g},${rgb.b},0)`);
+        ctx.strokeStyle = segGrad;
+        ctx.lineWidth = 2;
+        ctx.shadowColor = w.color;
+        ctx.shadowBlur = 8;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+
+    } else {
+      // Continuous wave with glow
+      // Outer glow pass
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 1) {
+        const t = (x / W) * Math.PI * 2 * w.freq;
+        const y = cy + Math.sin(t + phase) * w.amp;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      const lineGrad = ctx.createLinearGradient(0, 0, W, 0);
+      lineGrad.addColorStop(0, `rgba(${rgb.r},${rgb.g},${rgb.b},0)`);
+      lineGrad.addColorStop(0.15, `rgba(${rgb.r},${rgb.g},${rgb.b},0.8)`);
+      lineGrad.addColorStop(0.85, `rgba(${rgb.r},${rgb.g},${rgb.b},0.8)`);
+      lineGrad.addColorStop(1, `rgba(${rgb.r},${rgb.g},${rgb.b},0)`);
+
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 1.5;
+      ctx.shadowColor = w.color;
+      ctx.shadowBlur = 20;
+      ctx.stroke();
+
+      // Core bright line
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 1) {
+        const t = (x / W) * Math.PI * 2 * w.freq;
+        const y = cy + Math.sin(t + phase) * w.amp;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 1;
+      ctx.shadowBlur = 6;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+
+    // Center axis (subtle)
+    ctx.beginPath();
+    ctx.moveTo(20, cy);
+    ctx.lineTo(W - 20, cy);
+    ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 8]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    phase += speed;
+    requestAnimationFrame(draw);
+  }
+  draw();
+});
+</script>
+</body>
+</html>
